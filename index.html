@@ -394,6 +394,30 @@ const DEFAULT_SETTINGS={
   font:"Inter"
 };
 
+async function loadSettingsFromDB(){
+  try{
+    const rows=await sbFetch("/rest/v1/settings?select=key,value");
+    if(!rows||!rows.length)return DEFAULT_SETTINGS;
+    const s={...DEFAULT_SETTINGS};
+    rows.forEach(r=>{try{s[r.key]=JSON.parse(r.value);}catch{s[r.key]=r.value;}});
+    return s;
+  }catch{return DEFAULT_SETTINGS;}
+}
+
+async function saveSettingsToDB(s){
+  for(const[k,v]of Object.entries(s)){
+    const val=JSON.stringify(v);
+    try{
+      const existing=await sbFetch("/rest/v1/settings?key=eq."+encodeURIComponent(k));
+      if(existing&&existing.length){
+        await sbFetch("/rest/v1/settings?key=eq."+encodeURIComponent(k),{method:"PATCH",body:JSON.stringify({value:val})});
+      }else{
+        await sbFetch("/rest/v1/settings",{method:"POST",body:JSON.stringify({key:k,value:val})});
+      }
+    }catch{}
+  }
+}
+
 function loadSettings(){
   try{return JSON.parse(localStorage.getItem("ep_settings"))||DEFAULT_SETTINGS;}catch{return DEFAULT_SETTINGS;}
 }
@@ -681,6 +705,38 @@ function closeEditor(){
   else showView("admin");
 }
 
+async function saveSettings(){
+  const presetActive=document.querySelector(".preset-btn.active");
+  const s={
+    name:document.getElementById("s-name").value,
+    cred:document.getElementById("s-cred").value,
+    linkedin:document.getElementById("s-linkedin").value,
+    photo:document.getElementById("s-photo").value,
+    heroTitle:document.getElementById("s-hero-title").value,
+    heroSub:document.getElementById("s-hero-sub").value,
+    bio:document.getElementById("s-bio").value,
+    primary:document.getElementById("s-primary").value,
+    primaryDark:presetActive?presetActive.dataset.dark:document.getElementById("s-primary").value,
+    primaryLight:presetActive?presetActive.dataset.light:"#EDE8F8",
+    accent:document.getElementById("s-accent").value,
+    accentLight:presetActive?presetActive.dataset.alight:"#FBF3DC",
+    font:document.querySelector(".font-btn.active")?.textContent.trim().split(" ")[0]||"Inter"
+  };
+  saveSettingsLocal(s);
+  await saveSettingsToDB(s);
+  applySettings(s);
+  showToast("Settings saved!");
+}
+
+async function resetSettings(){
+  if(!confirm("Reset all settings to default?"))return;
+  saveSettingsLocal(DEFAULT_SETTINGS);
+  await saveSettingsToDB(DEFAULT_SETTINGS);
+  applySettings(DEFAULT_SETTINGS);
+  loadSettingsIntoForm(DEFAULT_SETTINGS);
+  showToast("Settings reset.");
+}
+
 async function saveEntry(){
   const title=document.getElementById("ed-title").value.trim();
   if(!title){alert("Please add a title.");return;}
@@ -737,7 +793,7 @@ function useAISuggestion(){document.getElementById("ed-content").value=aiSuggest
 
 function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500);}
 
-const s=loadSettings();applySettings(s);loadArticles();
+loadSettingsFromDB().then(s=>{saveSettingsLocal(s);applySettings(s);});loadArticles();
 </script>
 </body>
 </html>

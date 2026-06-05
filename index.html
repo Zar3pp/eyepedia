@@ -1,122 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>EyePedia — Eye Health Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Poppins:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet"/>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,sans-serif;background:#fafaf8;color:#1a1a1a;min-height:100vh}
-  a{color:inherit;text-decoration:none}
-  button{cursor:pointer;font-family:inherit}
-  input,textarea,select{font-family:inherit}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#6B48B0;
+  --primary-dark:#4A2D8A;
+  --primary-light:#EDE8F8;
+  --accent:#C49A2A;
+  --accent-light:#FBF3DC;
+  --text:#1a1a1a;
+  --text-muted:#666;
+  --bg:#fafaf8;
+  --surface:#fff;
+  --border:#e0e0db;
+  --font:'Inter',system-ui,sans-serif;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+button{cursor:pointer;font-family:var(--font)}
+input,textarea,select{font-family:var(--font)}
 
-  /* NAV */
-  nav{background:#fff;border-bottom:0.5px solid #ddd;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
-  .logo{display:flex;align-items:center;gap:10px;cursor:pointer}
-  .logo-text{font-size:22px;font-weight:700;color:#0F6E56;letter-spacing:-0.5px}
-  .logo-sub{font-size:11px;color:#888;margin-top:-2px}
-  .nav-links{display:flex;gap:8px;align-items:center}
-  .nav-btn{background:transparent;color:#555;border:none;border-radius:8px;padding:6px 14px;font-size:14px}
-  .nav-btn.active{background:#E1F5EE;color:#085041;font-weight:500}
-  .nav-btn:hover{background:#f0f0ec}
-  .btn-ghost{background:#fff;color:#555;border:0.5px solid #ccc;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500}
-  .btn-ghost:hover{background:#f5f5f2}
-  .btn-primary{background:#1D9E75;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500}
-  .btn-primary:hover{background:#0F6E56}
-  .btn-danger{background:#e24b4a;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500}
-  .btn-sm{padding:4px 12px;font-size:12px}
+nav{background:var(--surface);border-bottom:0.5px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{width:36px;height:36px;background:var(--primary-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{font-size:22px;font-weight:700;color:var(--primary-dark);letter-spacing:-0.5px}
+.logo-sub{font-size:11px;color:var(--text-muted);margin-top:-2px}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-btn{background:transparent;color:var(--text-muted);border:none;border-radius:8px;padding:6px 14px;font-size:14px;font-family:var(--font)}
+.nav-btn.active,.nav-btn:hover{background:var(--primary-light);color:var(--primary-dark);font-weight:500}
+.btn-ghost{background:var(--surface);color:var(--text-muted);border:0.5px solid var(--border);border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500}
+.btn-ghost:hover{background:var(--bg)}
+.btn-primary{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-accent{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500}
+.btn-accent:hover{opacity:0.9}
+.btn-danger{background:#e24b4a;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500}
+.btn-sm{padding:4px 12px;font-size:12px}
 
-  /* HERO */
-  .hero{background:linear-gradient(135deg,#E1F5EE 0%,#fff 60%);padding:3rem 2rem 2.5rem;border-bottom:0.5px solid #e8e8e5}
-  .hero-inner{max-width:760px;margin:0 auto}
-  .hero h1{font-size:32px;font-weight:700;color:#0F6E56;margin-bottom:8px}
-  .hero p{font-size:16px;color:#555;margin-bottom:1.5rem;line-height:1.6}
-  .tag{display:inline-block;background:#E1F5EE;color:#085041;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:500;border:0.5px solid #1D9E75}
+.hero{background:linear-gradient(135deg,var(--primary-light) 0%,var(--accent-light) 50%,#fff 100%);padding:4rem 2rem 3rem;border-bottom:0.5px solid var(--border)}
+.hero-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:3rem;flex-wrap:wrap}
+.hero-text{flex:1;min-width:280px}
+.hero h1{font-size:36px;font-weight:700;color:var(--primary-dark);margin-bottom:10px;line-height:1.2}
+.hero p{font-size:16px;color:var(--text-muted);margin-bottom:1.5rem;line-height:1.7}
+.hero-profile{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:160px}
+.profile-photo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--primary);background:var(--primary-light)}
+.profile-photo-placeholder{width:120px;height:120px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:40px;border:3px solid var(--primary)}
+.profile-name{font-size:15px;font-weight:600;color:var(--primary-dark);text-align:center}
+.profile-cred{font-size:12px;color:var(--text-muted);text-align:center;line-height:1.5}
+.tag{display:inline-block;background:var(--primary-light);color:var(--primary-dark);border-radius:20px;padding:3px 12px;font-size:12px;font-weight:500;border:0.5px solid var(--primary)}
+.tag-accent{background:var(--accent-light);color:#7a5c00;border-color:var(--accent)}
 
-  /* MAIN */
-  .main{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
-  .search-row{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-  .search-input{flex:1;min-width:200px;padding:8px 14px;border-radius:8px;border:0.5px solid #ccc;font-size:14px;background:#fff;outline:none}
-  .search-input:focus{border-color:#1D9E75}
-  .cat-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-  .cat-btn{background:#fff;color:#555;border:0.5px solid #ccc;border-radius:20px;padding:5px 14px;font-size:13px}
-  .cat-btn.active{background:#1D9E75;color:#fff;border-color:#1D9E75}
-  .cat-btn:hover{border-color:#1D9E75}
+.main{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+.search-input{width:100%;padding:10px 16px;border-radius:10px;border:0.5px solid var(--border);font-size:14px;background:var(--surface);outline:none;margin-bottom:16px}
+.search-input:focus{border-color:var(--primary)}
+.cat-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.cat-btn{background:var(--surface);color:var(--text-muted);border:0.5px solid var(--border);border-radius:20px;padding:5px 14px;font-size:13px}
+.cat-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.cat-btn:hover{border-color:var(--primary)}
 
-  /* GRID */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-  .card{background:#fff;border:0.5px solid #e0e0db;border-radius:12px;padding:1.2rem;cursor:pointer;transition:border-color 0.15s}
-  .card:hover{border-color:#1D9E75}
-  .card-cat{font-size:11px;color:#085041;background:#E1F5EE;border-radius:20px;padding:2px 10px;display:inline-block;margin-bottom:8px;font-weight:500}
-  .card h3{font-size:16px;font-weight:600;margin-bottom:6px;color:#1a1a1a}
-  .card p{font-size:13px;color:#666;line-height:1.55}
-  .card-date{font-size:11px;color:#aaa;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:1.3rem;cursor:pointer;transition:all 0.15s}
+.card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.card-cat{font-size:11px;color:var(--primary-dark);background:var(--primary-light);border-radius:20px;padding:2px 10px;display:inline-block;margin-bottom:8px;font-weight:500}
+.card h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.card p{font-size:13px;color:var(--text-muted);line-height:1.55}
+.card-date{font-size:11px;color:#aaa;margin-top:10px}
 
-  /* ARTICLE */
-  .article-view{max-width:720px;margin:0 auto;padding:2rem 1.5rem}
-  .back-btn{background:none;border:none;color:#0F6E56;font-size:14px;margin-bottom:20px;display:flex;align-items:center;gap:6px;padding:0}
-  .back-btn:hover{color:#085041}
-  .article-title{font-size:26px;font-weight:700;margin:8px 0 8px}
-  .article-meta{font-size:13px;color:#aaa;margin-bottom:1.5rem}
-  .article-content{font-size:15px;line-height:1.8;color:#333;white-space:pre-wrap}
-  .admin-bar{margin-top:24px;padding:14px;background:#fff8f0;border-radius:10px;border:0.5px solid #f5c4b3;display:flex;align-items:center;gap:12px}
+.article-view{max-width:720px;margin:0 auto;padding:2rem 1.5rem}
+.back-btn{background:none;border:none;color:var(--primary);font-size:14px;margin-bottom:20px;display:flex;align-items:center;gap:6px;padding:0}
+.article-title{font-size:28px;font-weight:700;margin:8px 0 8px;line-height:1.3}
+.article-meta{font-size:13px;color:#aaa;margin-bottom:1.5rem}
+.article-content{font-size:15px;line-height:1.9;color:#333;white-space:pre-wrap}
+.admin-bar{margin-top:24px;padding:14px;background:#fff8f0;border-radius:10px;border:0.5px solid #f5c4b3;display:flex;align-items:center;gap:12px}
 
-  /* LOGIN */
-  .login-box{max-width:360px;margin:4rem auto;background:#fff;border:0.5px solid #e0e0db;border-radius:16px;padding:2rem}
-  .login-box h2{font-size:18px;font-weight:600;margin-bottom:6px}
-  .login-box p{font-size:13px;color:#888;margin-bottom:1.5rem}
-  .error-msg{font-size:12px;color:#e24b4a;margin-top:4px}
+.login-box{max-width:380px;margin:5rem auto;background:var(--surface);border:0.5px solid var(--border);border-radius:16px;padding:2.5rem}
+.login-logo{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem}
+.error-msg{font-size:12px;color:#e24b4a;margin-top:4px}
 
-  /* ADMIN */
-  .admin-wrap{max-width:900px;margin:0 auto;padding:1.5rem}
-  .tab-row{display:flex;gap:8px;margin-bottom:20px;border-bottom:0.5px solid #e0e0db;padding-bottom:0}
-  .tab-btn{background:none;border:none;border-bottom:2px solid transparent;color:#888;font-size:14px;padding:8px 4px 12px;margin-bottom:-1px}
-  .tab-btn.active{border-bottom-color:#1D9E75;color:#085041;font-weight:600}
-  .draft-card{background:#fff;border:0.5px solid #e0e0db;border-radius:12px;padding:1rem 1.2rem;margin-bottom:12px}
-  .draft-card-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .draft-actions{display:flex;gap:8px;flex-shrink:0}
+.admin-wrap{max-width:960px;margin:0 auto;padding:1.5rem}
+.tab-row{display:flex;gap:4px;margin-bottom:24px;border-bottom:0.5px solid var(--border);padding-bottom:0}
+.tab-btn{background:none;border:none;border-bottom:2px solid transparent;color:#888;font-size:14px;padding:8px 16px 12px;margin-bottom:-1px}
+.tab-btn.active{border-bottom-color:var(--primary);color:var(--primary-dark);font-weight:600}
+.draft-card{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin-bottom:12px}
+.draft-card-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.draft-actions{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap}
 
-  /* FORM */
-  .form-row{margin-bottom:14px}
-  label{font-size:13px;color:#555;display:block;margin-bottom:4px;font-weight:500}
-  .form-input{width:100%;padding:8px 14px;border-radius:8px;border:0.5px solid #ccc;font-size:14px;background:#fff;outline:none}
-  .form-input:focus{border-color:#1D9E75}
-  textarea.form-input{resize:vertical;min-height:140px;line-height:1.6}
-  select.form-input{appearance:auto}
-  .form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+label{font-size:13px;color:var(--text-muted);display:block;margin-bottom:4px;font-weight:500}
+.form-row{margin-bottom:16px}
+.form-input{width:100%;padding:9px 14px;border-radius:8px;border:0.5px solid var(--border);font-size:14px;background:var(--surface);outline:none}
+.form-input:focus{border-color:var(--primary)}
+textarea.form-input{resize:vertical;min-height:140px;line-height:1.6}
 
-  /* AI BOX */
-  .ai-box{background:#E1F5EE;border:0.5px solid #1D9E75;border-radius:10px;padding:1rem;margin-top:12px}
-  .ai-box-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-  .ai-label{font-size:12px;font-weight:600;color:#085041}
-  .ai-content{font-size:13px;line-height:1.7;color:#333;white-space:pre-wrap}
+.ai-box{background:var(--primary-light);border:0.5px solid var(--primary);border-radius:10px;padding:1rem;margin-top:12px}
+.ai-box-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ai-label{font-size:12px;font-weight:600;color:var(--primary-dark)}
+.ai-content{font-size:13px;line-height:1.7;color:#333;white-space:pre-wrap}
 
-  /* ABOUT */
-  .about-wrap{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem}
-  .about-wrap h1{font-size:26px;font-weight:700;color:#0F6E56;margin-bottom:1rem}
-  .about-wrap p{font-size:15px;line-height:1.8;color:#444;margin-bottom:1.2rem}
-  .malay-quote{margin-top:2rem;padding:1.2rem;background:#E1F5EE;border-radius:12px;border:0.5px solid #1D9E75;font-size:14px;color:#085041;font-style:italic}
+/* SETTINGS */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.settings-grid{grid-template-columns:1fr}}
+.settings-section{background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:1.3rem;margin-bottom:16px}
+.settings-section h3{font-size:14px;font-weight:600;color:var(--primary-dark);margin-bottom:14px;padding-bottom:8px;border-bottom:0.5px solid var(--border)}
+.color-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.color-row label{margin:0;flex:1}
+.color-swatch{width:36px;height:36px;border-radius:8px;border:0.5px solid var(--border);cursor:pointer;padding:2px}
+.preset-colors{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.preset-btn{width:28px;height:28px;border-radius:6px;border:2px solid transparent;cursor:pointer;transition:transform 0.1s}
+.preset-btn:hover,.preset-btn.active{border-color:#333;transform:scale(1.1)}
+.font-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.font-btn{background:var(--surface);border:0.5px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;text-align:left}
+.font-btn.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary-dark)}
+.photo-preview{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--primary);margin-bottom:8px}
+.photo-placeholder{width:80px;height:80px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:30px;border:2px solid var(--primary);margin-bottom:8px}
 
-  /* FOOTER */
-  footer{text-align:center;padding:2rem;color:#aaa;font-size:12px;border-top:0.5px solid #e8e8e5;margin-top:4px}
+.about-wrap{max-width:760px;margin:0 auto;padding:2.5rem 1.5rem}
+.about-profile{display:flex;align-items:flex-start;gap:2rem;margin-bottom:2rem;padding:1.5rem;background:var(--primary-light);border-radius:16px;flex-wrap:wrap}
+.about-photo{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid var(--primary);flex-shrink:0}
+.about-photo-placeholder{width:100px;height:100px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid var(--primary);flex-shrink:0}
 
-  /* EMPTY */
-  .empty-state{text-align:center;padding:3rem 1rem;color:#999}
-
-  /* LOADING */
-  .loading{text-align:center;padding:3rem;color:#888;font-size:14px}
-
-  /* TOAST */
-  .toast{position:fixed;bottom:24px;right:24px;background:#1D9E75;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:500;z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none}
-  .toast.show{opacity:1}
+footer{text-align:center;padding:2rem;color:#aaa;font-size:12px;border-top:0.5px solid var(--border);margin-top:4px}
+.empty-state{text-align:center;padding:3rem 1rem;color:#999}
+.loading{text-align:center;padding:3rem;color:#888;font-size:14px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--primary);color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:500;z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none}
+.toast.show{opacity:1}
+.divider{height:0.5px;background:var(--border);margin:1.5rem 0}
+.linkedin-link{display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-size:13px;text-decoration:none;border:0.5px solid var(--primary);border-radius:20px;padding:4px 14px}
+.linkedin-link:hover{background:var(--primary-light)}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="logo" onclick="showView('home')">
-    <span style="font-size:24px">👁</span>
+    <div class="logo-icon">👁</div>
     <div>
       <div class="logo-text">EyePedia</div>
       <div class="logo-sub">Eye Health Education</div>
@@ -129,18 +149,24 @@
   </div>
 </nav>
 
+<!-- HOME -->
 <div id="view-home">
   <div class="hero">
     <div class="hero-inner">
-      <h1>Know your eyes.</h1>
-      <p>Clear, reliable information on eye health — written by an optometrist, for everyone.</p>
-      <span class="tag" id="article-count">Loading...</span>
+      <div class="hero-text">
+        <h1 id="hero-title">Know your eyes.</h1>
+        <p id="hero-sub">Clear, reliable information on eye health — written by an optometrist, for everyone.</p>
+        <span class="tag" id="article-count">Loading...</span>
+      </div>
+      <div class="hero-profile">
+        <div id="hero-photo-wrap"></div>
+        <div class="profile-name" id="hero-name">Mohd Zharif, Optometrist</div>
+        <div class="profile-cred" id="hero-cred">B.Optom (Hons.), UKM<br/>MHSc (Clinical Optometry), UKM</div>
+      </div>
     </div>
   </div>
   <div class="main">
-    <div class="search-row">
-      <input class="search-input" placeholder="Search articles..." id="search-input" oninput="filterArticles()" />
-    </div>
+    <input class="search-input" placeholder="Search articles..." id="search-input" oninput="filterArticles()"/>
     <div class="cat-filters" id="cat-filters"></div>
     <div id="articles-loading" class="loading">Loading articles...</div>
     <div class="grid" id="articles-grid" style="display:none"></div>
@@ -148,6 +174,7 @@
   </div>
 </div>
 
+<!-- ARTICLE -->
 <div id="view-article" style="display:none">
   <div class="article-view">
     <button class="back-btn" onclick="showView('home')">← Back to articles</button>
@@ -158,82 +185,179 @@
     <div class="admin-bar" id="art-admin-bar" style="display:none">
       <span style="font-size:12px;color:#993c1d;font-weight:500">Admin</span>
       <button class="btn-ghost btn-sm" onclick="editPublished()">Edit</button>
-      <button class="btn-danger btn-sm" onclick="deleteCurrentArticle()">Remove article</button>
+      <button class="btn-danger btn-sm" onclick="deleteCurrentArticle()">Remove</button>
     </div>
   </div>
 </div>
 
+<!-- ABOUT -->
 <div id="view-about" style="display:none">
   <div class="about-wrap">
-    <h1>About EyePedia</h1>
-    <p>EyePedia is a personal knowledge resource dedicated to eye health education. Built by a practising optometrist, this platform aims to make reliable, accurate, and easy-to-understand information about vision and eye care accessible to everyone.</p>
-    <p>The content here is drawn from years of clinical practice and academic study, including material from a published reference on basic optical principles.</p>
-    <p>All articles are written and reviewed by the author. This site is not a substitute for professional eye care — please consult a qualified optometrist or ophthalmologist for personal advice.</p>
-    <div class="malay-quote">"Ilmu yang dikongsi adalah ilmu yang berkembang."</div>
+    <h1 style="font-size:26px;font-weight:700;color:var(--primary-dark);margin-bottom:1.5rem">About EyePedia</h1>
+    <div class="about-profile">
+      <div id="about-photo-wrap"></div>
+      <div>
+        <div style="font-size:18px;font-weight:600;color:var(--primary-dark);margin-bottom:4px" id="about-name">Mohd Zharif, Optometrist</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px" id="about-cred">B.Optom (Hons.), UKM · MHSc (Clinical Optometry), UKM</div>
+        <a id="about-linkedin" href="https://www.linkedin.com/in/mohd-zharif-mohd-nor-d22m04y1986" target="_blank" class="linkedin-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <div id="about-bio" style="font-size:15px;line-height:1.8;color:#444;margin-bottom:1.2rem">EyePedia is a personal knowledge platform created to make eye health information accessible to everyone. Articles cover a wide range of topics — from understanding how your eyes work, to eye conditions, eyecare tips, contact lenses, and the latest in eye care practice. All content is written and reviewed by a qualified optometrist.</div>
+    <p style="font-size:15px;line-height:1.8;color:#444;margin-bottom:1.2rem">All articles are written and reviewed by the author. This site is not a substitute for professional eye care — please consult a qualified optometrist or ophthalmologist for personal advice.</p>
+    <div style="margin-top:2rem;padding:1.2rem;background:var(--primary-light);border-radius:12px;border:0.5px solid var(--primary);font-size:14px;color:var(--primary-dark);font-style:italic">
+      "Ilmu yang dikongsi adalah ilmu yang berkembang."
+    </div>
   </div>
 </div>
 
+<!-- LOGIN -->
 <div id="view-login" style="display:none">
   <div class="login-box">
-    <h2>Admin Access</h2>
-    <p>Enter your password to manage EyePedia.</p>
+    <div class="login-logo">
+      <div class="logo-icon">👁</div>
+      <div><div class="logo-text">EyePedia</div><div class="logo-sub">Admin Access</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1.5rem">Enter your password to manage EyePedia.</p>
     <div class="form-row">
       <label>Password</label>
-      <input type="password" class="form-input" id="pw-input" onkeydown="if(event.key==='Enter')doLogin()" />
+      <input type="password" class="form-input" id="pw-input" onkeydown="if(event.key==='Enter')doLogin()"/>
       <div class="error-msg" id="pw-error" style="display:none">Incorrect password.</div>
     </div>
     <button class="btn-primary" style="width:100%;padding:10px" onclick="doLogin()">Sign in</button>
   </div>
 </div>
 
+<!-- ADMIN -->
 <div id="view-admin" style="display:none">
   <div class="admin-wrap">
     <div class="tab-row">
       <button class="tab-btn active" id="tab-drafts" onclick="switchTab('drafts')">Drafts</button>
       <button class="tab-btn" id="tab-published" onclick="switchTab('published')">Published</button>
+      <button class="tab-btn" id="tab-settings" onclick="switchTab('settings')">Settings</button>
     </div>
     <div id="admin-drafts-panel">
       <button class="btn-primary" style="margin-bottom:16px" onclick="newDraft()">+ New draft</button>
-      <div id="drafts-loading" class="loading">Loading drafts...</div>
+      <div id="drafts-loading" class="loading">Loading...</div>
       <div id="drafts-list"></div>
     </div>
     <div id="admin-published-panel" style="display:none">
-      <div id="pub-loading" class="loading">Loading articles...</div>
+      <div id="pub-loading" class="loading">Loading...</div>
       <div id="pub-list"></div>
+    </div>
+    <div id="admin-settings-panel" style="display:none">
+      <div class="settings-section">
+        <h3>👤 Profile</h3>
+        <div class="settings-grid">
+          <div>
+            <div class="form-row">
+              <label>Display name</label>
+              <input class="form-input" id="s-name" value="Mohd Zharif, Optometrist"/>
+            </div>
+            <div class="form-row">
+              <label>Credentials</label>
+              <input class="form-input" id="s-cred" value="B.Optom (Hons.), UKM · MHSc (Clinical Optometry), UKM"/>
+            </div>
+            <div class="form-row">
+              <label>LinkedIn URL</label>
+              <input class="form-input" id="s-linkedin" value="https://www.linkedin.com/in/mohd-zharif-mohd-nor-d22m04y1986"/>
+            </div>
+          </div>
+          <div>
+            <div class="form-row">
+              <label>Profile photo URL</label>
+              <input class="form-input" id="s-photo" placeholder="https://..." oninput="previewPhoto()"/>
+              <div style="margin-top:10px;display:flex;flex-direction:column;align-items:flex-start">
+                <div id="photo-preview-wrap"><div class="photo-placeholder">👤</div></div>
+                <p style="font-size:11px;color:#aaa;margin-top:4px">Paste Google Drive or Imgur link</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>🏠 Homepage</h3>
+        <div class="form-row">
+          <label>Hero title</label>
+          <input class="form-input" id="s-hero-title" value="Know your eyes."/>
+        </div>
+        <div class="form-row">
+          <label>Hero subtitle</label>
+          <input class="form-input" id="s-hero-sub" value="Clear, reliable information on eye health — written by an optometrist, for everyone."/>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>📄 About page</h3>
+        <div class="form-row">
+          <label>Bio / description</label>
+          <textarea class="form-input" id="s-bio" style="min-height:100px">EyePedia is a personal knowledge platform created to make eye health information accessible to everyone. Articles cover a wide range of topics — from understanding how your eyes work, to eye conditions, eyecare tips, contact lenses, and the latest in eye care practice. All content is written and reviewed by a qualified optometrist.</textarea>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>🎨 Color scheme</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Quick presets:</p>
+        <div class="preset-colors" id="preset-colors">
+          <div class="preset-btn active" style="background:#6B48B0" data-primary="#6B48B0" data-dark="#4A2D8A" data-light="#EDE8F8" data-accent="#C49A2A" data-alight="#FBF3DC" onclick="applyPreset(this)" title="Purple & Gold"></div>
+          <div class="preset-btn" style="background:#0F6E56" data-primary="#0F6E56" data-dark="#085041" data-light="#E1F5EE" data-accent="#E6940A" data-alight="#FEF3DC" onclick="applyPreset(this)" title="Teal & Amber"></div>
+          <div class="preset-btn" style="background:#185FA5" data-primary="#185FA5" data-dark="#0C447C" data-light="#E6F1FB" data-accent="#E6940A" data-alight="#FEF3DC" onclick="applyPreset(this)" title="Blue & Amber"></div>
+          <div class="preset-btn" style="background:#993556" data-primary="#993556" data-dark="#72243E" data-light="#FBEAF0" data-accent="#C49A2A" data-alight="#FBF3DC" onclick="applyPreset(this)" title="Rose & Gold"></div>
+          <div class="preset-btn" style="background:#3B6D11" data-primary="#3B6D11" data-dark="#27500A" data-light="#EAF3DE" data-accent="#BA7517" data-alight="#FAEEDA" onclick="applyPreset(this)" title="Forest & Amber"></div>
+        </div>
+        <div class="divider"></div>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px">Custom colors:</p>
+        <div class="color-row">
+          <label>Primary color</label>
+          <input type="color" class="color-swatch" id="s-primary" value="#6B48B0" oninput="applyCustomColor()"/>
+          <span id="s-primary-hex" style="font-size:12px;color:var(--text-muted)">#6B48B0</span>
+        </div>
+        <div class="color-row">
+          <label>Accent color</label>
+          <input type="color" class="color-swatch" id="s-accent" value="#C49A2A" oninput="applyCustomColor()"/>
+          <span id="s-accent-hex" style="font-size:12px;color:var(--text-muted)">#C49A2A</span>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>🔤 Font</h3>
+        <div class="font-options">
+          <button class="font-btn active" id="font-inter" onclick="applyFont('Inter',this)" style="font-family:Inter">Inter <span style="font-size:11px;color:#aaa">(Default)</span></button>
+          <button class="font-btn" id="font-poppins" onclick="applyFont('Poppins',this)" style="font-family:Poppins">Poppins</button>
+          <button class="font-btn" id="font-lato" onclick="applyFont('Lato',this)" style="font-family:Lato">Lato</button>
+          <button class="font-btn" id="font-merriweather" onclick="applyFont('Merriweather',this)" style="font-family:Merriweather">Merriweather</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <button class="btn-primary" onclick="saveSettings()">Save all settings</button>
+        <button class="btn-ghost" onclick="resetSettings()">Reset to default</button>
+      </div>
     </div>
   </div>
 </div>
 
+<!-- EDITOR -->
 <div id="view-editor" style="display:none">
   <div style="max-width:720px;margin:0 auto;padding:1.5rem">
     <button class="back-btn" onclick="closeEditor()">← Back</button>
     <h2 id="editor-title" style="font-size:18px;font-weight:600;margin-bottom:1.2rem"></h2>
-    <div class="form-row">
-      <label>Title</label>
-      <input class="form-input" id="ed-title" placeholder="Article title..." />
-    </div>
+    <div class="form-row"><label>Title</label><input class="form-input" id="ed-title" placeholder="Article title..."/></div>
     <div class="form-row">
       <label>Category</label>
       <select class="form-input" id="ed-category">
-        <option>General</option>
-        <option>Basic Optics</option>
-        <option>Eye Conditions</option>
-        <option>Eye Care Tips</option>
-        <option>Contact Lenses</option>
-        <option>Surgical Options</option>
+        <option>General</option><option>Basic Optics</option><option>Eye Conditions</option>
+        <option>Eye Care Tips</option><option>Contact Lenses</option><option>Surgical Options</option>
       </select>
     </div>
-    <div class="form-row">
-      <label>Summary (shown on card)</label>
-      <textarea class="form-input" id="ed-summary" style="min-height:70px" placeholder="One or two sentences..."></textarea>
-    </div>
-    <div class="form-row">
-      <label>Content</label>
-      <textarea class="form-input" id="ed-content" placeholder="Write your content here..."></textarea>
-    </div>
-    <div class="form-actions">
+    <div class="form-row"><label>Summary</label><textarea class="form-input" id="ed-summary" style="min-height:70px" placeholder="One or two sentences..."></textarea></div>
+    <div class="form-row"><label>Content</label><textarea class="form-input" id="ed-content" placeholder="Write your content here..."></textarea></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
       <button class="btn-primary" id="save-btn" onclick="saveEntry()">Save</button>
-      <button class="btn-ghost" id="ai-btn" onclick="polishWithAI()">✦ Polish with AI</button>
+      <button class="btn-accent" id="ai-btn" onclick="polishWithAI()">✦ Polish with AI</button>
       <button class="btn-ghost" onclick="closeEditor()">Cancel</button>
     </div>
     <div id="ai-box" class="ai-box" style="display:none">
@@ -246,343 +370,374 @@
   </div>
 </div>
 
-<footer>© 2025 EyePedia · Eye Health Education · All information is for educational purposes only.</footer>
-
+<footer id="main-footer">© 2025 EyePedia · Eye Health Education · All information is for educational purposes only.</footer>
 <div class="toast" id="toast"></div>
 
 <script>
-const SUPABASE_URL = "https://gmnhijsfjhbuhlqpqeub.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdtbmhpanNmamhidWhscXBxZXViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2MzYzNzUsImV4cCI6MjA5NjIxMjM3NX0.GiP1ZkAo3xxcpDVoS30VV10-zOQ1rr7mbMgVi9iUxUo";
-const ADMIN_PASSWORD = "danishadif@95";
-const HEADERS = { "Content-Type": "application/json", "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY };
+const SUPABASE_URL="https://gmnhijsfjhbuhlqpqeub.supabase.co";
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdtbmhpanNmamhidWhscXBxZXViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2MzYzNzUsImV4cCI6MjA5NjIxMjM3NX0.GiP1ZkAo3xxcpDVoS30VV10-zOQ1rr7mbMgVi9iUxUo";
+const ADMIN_PASSWORD="danishadif@95";
+const H={"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY};
 
-let isAdmin = false;
-let allArticles = [];
-let allDrafts = [];
-let currentArticle = null;
-let editorMode = null;
-let editorId = null;
-let aiSuggestion = "";
-let activeTab = "drafts";
-let activeFilter = "All";
+let isAdmin=false,allArticles=[],allDrafts=[],currentArticle=null,editorMode=null,editorId=null,aiSuggestion="",activeTab="drafts",activeFilter="All";
 
-async function sbFetch(path, opts={}) {
-  const res = await fetch(SUPABASE_URL + path, { headers: HEADERS, ...opts });
-  if (!res.ok) throw new Error(await res.text());
-  const txt = await res.text();
-  return txt ? JSON.parse(txt) : null;
+const DEFAULT_SETTINGS={
+  name:"Mohd Zharif, Optometrist",
+  cred:"B.Optom (Hons.), UKM · MHSc (Clinical Optometry), UKM",
+  linkedin:"https://www.linkedin.com/in/mohd-zharif-mohd-nor-d22m04y1986",
+  photo:"https://drive.google.com/uc?export=view&id=1FGyZyHt6AtjV7DdSkNFyGkqhWjwPQCS9",
+  heroTitle:"Know your eyes.",
+  heroSub:"Clear, reliable information on eye health — written by an optometrist, for everyone.",
+  bio:"EyePedia is a personal knowledge platform created to make eye health information accessible to everyone. Articles cover a wide range of topics — from understanding how your eyes work, to eye conditions, eyecare tips, contact lenses, and the latest in eye care practice. All content is written and reviewed by a qualified optometrist.",
+  primary:"#6B48B0",primaryDark:"#4A2D8A",primaryLight:"#EDE8F8",
+  accent:"#C49A2A",accentLight:"#FBF3DC",
+  font:"Inter"
+};
+
+function loadSettings(){
+  try{return JSON.parse(localStorage.getItem("ep_settings"))||DEFAULT_SETTINGS;}catch{return DEFAULT_SETTINGS;}
+}
+function saveSettingsLocal(s){localStorage.setItem("ep_settings",JSON.stringify(s));}
+
+function applySettings(s){
+  const r=document.documentElement.style;
+  r.setProperty("--primary",s.primary);
+  r.setProperty("--primary-dark",s.primaryDark||s.primary);
+  r.setProperty("--primary-light",s.primaryLight||"#EDE8F8");
+  r.setProperty("--accent",s.accent);
+  r.setProperty("--accent-light",s.accentLight||"#FBF3DC");
+  r.setProperty("--font","'"+s.font+"',system-ui,sans-serif");
+  document.getElementById("hero-title").textContent=s.heroTitle;
+  document.getElementById("hero-sub").textContent=s.heroSub;
+  document.getElementById("hero-name").textContent=s.name;
+  document.getElementById("hero-cred").innerHTML=s.cred.replace("·","<br/>");
+  document.getElementById("about-name").textContent=s.name;
+  document.getElementById("about-cred").textContent=s.cred;
+  document.getElementById("about-bio").textContent=s.bio;
+  const li=document.getElementById("about-linkedin");
+  if(li){li.href=s.linkedin;}
+  renderProfilePhoto(s.photo,"hero-photo-wrap","profile");
+  renderProfilePhoto(s.photo,"about-photo-wrap","about");
 }
 
-async function loadArticles() {
-  try {
-    allArticles = await sbFetch("/rest/v1/articles?published=eq.true&order=created.desc");
-    renderArticles();
-  } catch(e) { document.getElementById("articles-loading").textContent = "Failed to load articles."; }
-}
-
-function renderArticles() {
-  const q = document.getElementById("search-input").value.toLowerCase();
-  const filtered = allArticles.filter(a =>
-    (activeFilter === "All" || a.category === activeFilter) &&
-    (!q || a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q))
-  );
-  const cats = ["All", ...new Set(allArticles.map(a => a.category))];
-  const cf = document.getElementById("cat-filters");
-  cf.innerHTML = cats.map(c => `<button class="cat-btn${c===activeFilter?' active':''}" onclick="setFilter('${c}')">${c}</button>`).join("");
-  document.getElementById("article-count").textContent = allArticles.length + " articles published";
-  document.getElementById("articles-loading").style.display = "none";
-  const grid = document.getElementById("articles-grid");
-  const empty = document.getElementById("articles-empty");
-  if (!filtered.length) { grid.style.display = "none"; empty.style.display = "block"; return; }
-  empty.style.display = "none";
-  grid.style.display = "grid";
-  grid.innerHTML = filtered.map(a => `
-    <div class="card" onclick="openArticle(${a.id})">
-      <span class="card-cat">${a.category}</span>
-      <h3>${a.title}</h3>
-      <p>${a.summary}</p>
-      <p class="card-date">${a.updated ? "Updated "+a.updated : a.created}</p>
-    </div>`).join("");
-}
-
-function setFilter(cat) { activeFilter = cat; renderArticles(); }
-function filterArticles() { renderArticles(); }
-
-function openArticle(id) {
-  currentArticle = allArticles.find(a => a.id === id);
-  if (!currentArticle) return;
-  document.getElementById("art-cat").textContent = currentArticle.category;
-  document.getElementById("art-title").textContent = currentArticle.title;
-  document.getElementById("art-meta").textContent = currentArticle.updated ? "Updated " + currentArticle.updated : "Published " + currentArticle.created;
-  document.getElementById("art-content").textContent = currentArticle.content;
-  document.getElementById("art-admin-bar").style.display = isAdmin ? "flex" : "none";
-  showView("article");
-}
-
-function editPublished() {
-  editorMode = "edit-published";
-  editorId = currentArticle.id;
-  document.getElementById("editor-title").textContent = "Edit published article";
-  document.getElementById("ed-title").value = currentArticle.title;
-  document.getElementById("ed-category").value = currentArticle.category;
-  document.getElementById("ed-summary").value = currentArticle.summary;
-  document.getElementById("ed-content").value = currentArticle.content;
-  document.getElementById("save-btn").textContent = "Save changes";
-  document.getElementById("ai-box").style.display = "none";
-  showView("editor");
-}
-
-async function deleteCurrentArticle() {
-  if (!confirm("Remove this article from public view?")) return;
-  await sbFetch("/rest/v1/articles?id=eq." + currentArticle.id, { method: "DELETE" });
-  showToast("Article removed.");
-  await loadArticles();
-  showView("home");
-}
-
-function showView(v) {
-  ["home","article","about","login","admin","editor"].forEach(x => {
-    document.getElementById("view-"+x).style.display = "none";
-  });
-  document.getElementById("view-"+v).style.display = "block";
-  document.getElementById("nav-articles").classList.toggle("active", v==="home");
-  document.getElementById("nav-about").classList.toggle("active", v==="about");
-  if (v === "home") renderArticles();
-  if (v === "admin") { loadAdminData(); updateAdminBtn(); }
-  window.scrollTo(0,0);
-}
-
-function updateAdminBtn() {
-  const btn = document.getElementById("nav-admin-btn");
-  if (isAdmin) { btn.textContent = "Sign out"; btn.onclick = logout; }
-  else { btn.textContent = "Admin"; btn.onclick = () => showView("login"); }
-}
-
-function doLogin() {
-  const pw = document.getElementById("pw-input").value;
-  if (pw === ADMIN_PASSWORD) {
-    isAdmin = true;
-    document.getElementById("pw-input").value = "";
-    document.getElementById("pw-error").style.display = "none";
-    showView("admin");
-    updateAdminBtn();
+function renderProfilePhoto(url,containerId,type){
+  const wrap=document.getElementById(containerId);
+  if(!wrap)return;
+  if(url){
+    const img=document.createElement("img");
+    img.src=url;
+    img.className=type==="profile"?"profile-photo":"about-photo";
+    img.onerror=()=>{wrap.innerHTML='<div class="'+(type==="profile"?"profile-photo-placeholder":"about-photo-placeholder")+'">👤</div>';};
+    wrap.innerHTML="";
+    wrap.appendChild(img);
   } else {
-    document.getElementById("pw-error").style.display = "block";
+    wrap.innerHTML='<div class="'+(type==="profile"?"profile-photo-placeholder":"about-photo-placeholder")+'">👤</div>';
   }
 }
 
-function logout() { isAdmin = false; updateAdminBtn(); showView("home"); }
-
-async function loadAdminData() {
-  if (activeTab === "drafts") await loadDrafts();
-  else await loadPubAdmin();
+function previewPhoto(){
+  const url=document.getElementById("s-photo").value.trim();
+  const wrap=document.getElementById("photo-preview-wrap");
+  if(url){
+    wrap.innerHTML=`<img src="${url}" class="photo-preview" onerror="this.parentElement.innerHTML='<div class=\\'photo-placeholder\\'>👤</div>'"/>`;
+  } else {
+    wrap.innerHTML='<div class="photo-placeholder">👤</div>';
+  }
 }
 
-async function loadDrafts() {
-  document.getElementById("drafts-loading").style.display = "block";
-  document.getElementById("drafts-list").innerHTML = "";
-  try {
-    allDrafts = await sbFetch("/rest/v1/drafts?order=created.desc");
-    document.getElementById("drafts-loading").style.display = "none";
-    const el = document.getElementById("drafts-list");
-    if (!allDrafts.length) { el.innerHTML = '<div class="empty-state"><p style="font-size:28px">📝</p><p>No drafts yet. Click "New draft" to start.</p></div>'; return; }
-    el.innerHTML = allDrafts.map(d => `
-      <div class="draft-card">
-        <div class="draft-card-row">
-          <div>
-            <span class="card-cat">${d.category}</span>
-            <h3 style="font-size:15px;font-weight:600;margin:4px 0">${d.title||"Untitled"}</h3>
-            <p style="font-size:12px;color:#aaa">Saved ${d.created}</p>
-          </div>
-          <div class="draft-actions">
-            <button class="btn-ghost btn-sm" onclick="editDraft(${d.id})">Edit</button>
-            <button class="btn-primary btn-sm" onclick="publishDraft(${d.id})">Publish →</button>
-            <button class="btn-danger btn-sm" onclick="deleteDraft(${d.id})">Delete</button>
-          </div>
-        </div>
-      </div>`).join("");
-  } catch { document.getElementById("drafts-loading").textContent = "Failed to load drafts."; }
+function applyPreset(btn){
+  document.querySelectorAll(".preset-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  const p=btn.dataset.primary,d=btn.dataset.dark,l=btn.dataset.light,a=btn.dataset.accent,al=btn.dataset.alight;
+  document.getElementById("s-primary").value=p;
+  document.getElementById("s-accent").value=a;
+  document.getElementById("s-primary-hex").textContent=p;
+  document.getElementById("s-accent-hex").textContent=a;
+  const r=document.documentElement.style;
+  r.setProperty("--primary",p);r.setProperty("--primary-dark",d);r.setProperty("--primary-light",l);
+  r.setProperty("--accent",a);r.setProperty("--accent-light",al);
 }
 
-async function loadPubAdmin() {
-  document.getElementById("pub-loading").style.display = "block";
-  document.getElementById("pub-list").innerHTML = "";
-  try {
-    const arts = await sbFetch("/rest/v1/articles?published=eq.true&order=created.desc");
-    document.getElementById("pub-loading").style.display = "none";
-    const el = document.getElementById("pub-list");
-    if (!arts.length) { el.innerHTML = '<div class="empty-state"><p>No published articles yet.</p></div>'; return; }
-    el.innerHTML = arts.map(a => `
-      <div class="draft-card">
-        <div class="draft-card-row">
-          <div>
-            <span class="card-cat">${a.category}</span>
-            <h3 style="font-size:15px;font-weight:600;margin:4px 0">${a.title}</h3>
-            <p style="font-size:12px;color:#aaa">Published ${a.created}</p>
-          </div>
-          <div class="draft-actions">
-            <button class="btn-ghost btn-sm" onclick="editPubFromAdmin(${a.id})">Edit</button>
-            <button class="btn-danger btn-sm" onclick="deletePubAdmin(${a.id})">Remove</button>
-          </div>
-        </div>
-      </div>`).join("");
-  } catch { document.getElementById("pub-loading").textContent = "Failed to load."; }
+function applyCustomColor(){
+  const p=document.getElementById("s-primary").value;
+  const a=document.getElementById("s-accent").value;
+  document.getElementById("s-primary-hex").textContent=p;
+  document.getElementById("s-accent-hex").textContent=a;
+  document.documentElement.style.setProperty("--primary",p);
+  document.documentElement.style.setProperty("--accent",a);
+  document.querySelectorAll(".preset-btn").forEach(b=>b.classList.remove("active"));
 }
 
-function switchTab(tab) {
-  activeTab = tab;
-  document.getElementById("tab-drafts").classList.toggle("active", tab==="drafts");
-  document.getElementById("tab-published").classList.toggle("active", tab==="published");
-  document.getElementById("admin-drafts-panel").style.display = tab==="drafts" ? "block" : "none";
-  document.getElementById("admin-published-panel").style.display = tab==="published" ? "block" : "none";
+function applyFont(font,btn){
+  document.querySelectorAll(".font-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.documentElement.style.setProperty("--font","'"+font+"',system-ui,sans-serif");
+}
+
+function saveSettings(){
+  const presetActive=document.querySelector(".preset-btn.active");
+  const s={
+    name:document.getElementById("s-name").value,
+    cred:document.getElementById("s-cred").value,
+    linkedin:document.getElementById("s-linkedin").value,
+    photo:document.getElementById("s-photo").value,
+    heroTitle:document.getElementById("s-hero-title").value,
+    heroSub:document.getElementById("s-hero-sub").value,
+    bio:document.getElementById("s-bio").value,
+    primary:document.getElementById("s-primary").value,
+    primaryDark:presetActive?presetActive.dataset.dark:document.getElementById("s-primary").value,
+    primaryLight:presetActive?presetActive.dataset.light:"#EDE8F8",
+    accent:document.getElementById("s-accent").value,
+    accentLight:presetActive?presetActive.dataset.alight:"#FBF3DC",
+    font:document.querySelector(".font-btn.active")?.textContent.trim().split(" ")[0]||"Inter"
+  };
+  saveSettingsLocal(s);
+  applySettings(s);
+  showToast("Settings saved!");
+}
+
+function resetSettings(){
+  if(!confirm("Reset all settings to default?"))return;
+  saveSettingsLocal(DEFAULT_SETTINGS);
+  applySettings(DEFAULT_SETTINGS);
+  loadSettingsIntoForm(DEFAULT_SETTINGS);
+  showToast("Settings reset.");
+}
+
+function loadSettingsIntoForm(s){
+  document.getElementById("s-name").value=s.name||"";
+  document.getElementById("s-cred").value=s.cred||"";
+  document.getElementById("s-linkedin").value=s.linkedin||"";
+  document.getElementById("s-photo").value=s.photo||"";
+  document.getElementById("s-hero-title").value=s.heroTitle||"";
+  document.getElementById("s-hero-sub").value=s.heroSub||"";
+  document.getElementById("s-bio").value=s.bio||"";
+  document.getElementById("s-primary").value=s.primary||"#6B48B0";
+  document.getElementById("s-accent").value=s.accent||"#C49A2A";
+  document.getElementById("s-primary-hex").textContent=s.primary||"#6B48B0";
+  document.getElementById("s-accent-hex").textContent=s.accent||"#C49A2A";
+  previewPhoto();
+}
+
+async function sbFetch(path,opts={}){
+  const res=await fetch(SUPABASE_URL+path,{headers:H,...opts});
+  if(!res.ok)throw new Error(await res.text());
+  const t=await res.text();return t?JSON.parse(t):null;
+}
+
+async function loadArticles(){
+  try{
+    allArticles=await sbFetch("/rest/v1/articles?published=eq.true&order=created.desc");
+    renderArticles();
+  }catch{document.getElementById("articles-loading").textContent="Failed to load articles.";}
+}
+
+function renderArticles(){
+  const q=document.getElementById("search-input").value.toLowerCase();
+  const filtered=allArticles.filter(a=>(activeFilter==="All"||a.category===activeFilter)&&(!q||a.title.toLowerCase().includes(q)||a.summary.toLowerCase().includes(q)));
+  const cats=["All",...new Set(allArticles.map(a=>a.category))];
+  document.getElementById("cat-filters").innerHTML=cats.map(c=>`<button class="cat-btn${c===activeFilter?" active":""}" onclick="setFilter('${c}')">${c}</button>`).join("");
+  document.getElementById("article-count").textContent=allArticles.length+" articles published";
+  document.getElementById("articles-loading").style.display="none";
+  const grid=document.getElementById("articles-grid"),empty=document.getElementById("articles-empty");
+  if(!filtered.length){grid.style.display="none";empty.style.display="block";return;}
+  empty.style.display="none";grid.style.display="grid";
+  grid.innerHTML=filtered.map(a=>`<div class="card" onclick="openArticle(${a.id})"><span class="card-cat">${a.category}</span><h3>${a.title}</h3><p>${a.summary}</p><p class="card-date">${a.updated?"Updated "+a.updated:a.created}</p></div>`).join("");
+}
+
+function setFilter(cat){activeFilter=cat;renderArticles();}
+function filterArticles(){renderArticles();}
+
+function openArticle(id){
+  currentArticle=allArticles.find(a=>a.id===id);if(!currentArticle)return;
+  document.getElementById("art-cat").textContent=currentArticle.category;
+  document.getElementById("art-title").textContent=currentArticle.title;
+  document.getElementById("art-meta").textContent=currentArticle.updated?"Updated "+currentArticle.updated:"Published "+currentArticle.created;
+  document.getElementById("art-content").textContent=currentArticle.content;
+  document.getElementById("art-admin-bar").style.display=isAdmin?"flex":"none";
+  showView("article");
+}
+
+function editPublished(){
+  editorMode="edit-published";editorId=currentArticle.id;
+  document.getElementById("editor-title").textContent="Edit published article";
+  document.getElementById("ed-title").value=currentArticle.title;
+  document.getElementById("ed-category").value=currentArticle.category;
+  document.getElementById("ed-summary").value=currentArticle.summary;
+  document.getElementById("ed-content").value=currentArticle.content;
+  document.getElementById("save-btn").textContent="Save changes";
+  document.getElementById("ai-box").style.display="none";
+  showView("editor");
+}
+
+async function deleteCurrentArticle(){
+  if(!confirm("Remove this article?"))return;
+  await sbFetch("/rest/v1/articles?id=eq."+currentArticle.id,{method:"DELETE"});
+  showToast("Article removed.");await loadArticles();showView("home");
+}
+
+function showView(v){
+  ["home","article","about","login","admin","editor"].forEach(x=>document.getElementById("view-"+x).style.display="none");
+  document.getElementById("view-"+v).style.display="block";
+  document.getElementById("nav-articles").classList.toggle("active",v==="home");
+  document.getElementById("nav-about").classList.toggle("active",v==="about");
+  if(v==="home")renderArticles();
+  if(v==="admin"){loadAdminData();updateAdminBtn();}
+  if(v==="settings"){const s=loadSettings();loadSettingsIntoForm(s);}
+  window.scrollTo(0,0);
+}
+
+function updateAdminBtn(){
+  const btn=document.getElementById("nav-admin-btn");
+  if(isAdmin){btn.textContent="Sign out";btn.onclick=logout;}
+  else{btn.textContent="Admin";btn.onclick=()=>showView("login");}
+}
+
+function doLogin(){
+  const pw=document.getElementById("pw-input").value;
+  if(pw===ADMIN_PASSWORD){isAdmin=true;document.getElementById("pw-input").value="";document.getElementById("pw-error").style.display="none";showView("admin");updateAdminBtn();}
+  else{document.getElementById("pw-error").style.display="block";}
+}
+
+function logout(){isAdmin=false;updateAdminBtn();showView("home");}
+
+async function loadAdminData(){
+  if(activeTab==="drafts")await loadDrafts();
+  else if(activeTab==="published")await loadPubAdmin();
+  else if(activeTab==="settings"){const s=loadSettings();loadSettingsIntoForm(s);}
+}
+
+async function loadDrafts(){
+  document.getElementById("drafts-loading").style.display="block";
+  document.getElementById("drafts-list").innerHTML="";
+  try{
+    allDrafts=await sbFetch("/rest/v1/drafts?order=created.desc");
+    document.getElementById("drafts-loading").style.display="none";
+    const el=document.getElementById("drafts-list");
+    if(!allDrafts.length){el.innerHTML='<div class="empty-state"><p style="font-size:28px">📝</p><p>No drafts yet.</p></div>';return;}
+    el.innerHTML=allDrafts.map(d=>`<div class="draft-card"><div class="draft-card-row"><div><span class="card-cat">${d.category}</span><h3 style="font-size:15px;font-weight:600;margin:4px 0">${d.title||"Untitled"}</h3><p style="font-size:12px;color:#aaa">Saved ${d.created}</p></div><div class="draft-actions"><button class="btn-ghost btn-sm" onclick="editDraft(${d.id})">Edit</button><button class="btn-primary btn-sm" onclick="publishDraft(${d.id})">Publish →</button><button class="btn-danger btn-sm" onclick="deleteDraft(${d.id})">Delete</button></div></div></div>`).join("");
+  }catch{document.getElementById("drafts-loading").textContent="Failed to load.";}
+}
+
+async function loadPubAdmin(){
+  document.getElementById("pub-loading").style.display="block";
+  document.getElementById("pub-list").innerHTML="";
+  try{
+    const arts=await sbFetch("/rest/v1/articles?published=eq.true&order=created.desc");
+    document.getElementById("pub-loading").style.display="none";
+    const el=document.getElementById("pub-list");
+    if(!arts.length){el.innerHTML='<div class="empty-state"><p>No published articles yet.</p></div>';return;}
+    el.innerHTML=arts.map(a=>`<div class="draft-card"><div class="draft-card-row"><div><span class="card-cat">${a.category}</span><h3 style="font-size:15px;font-weight:600;margin:4px 0">${a.title}</h3><p style="font-size:12px;color:#aaa">Published ${a.created}</p></div><div class="draft-actions"><button class="btn-ghost btn-sm" onclick="editPubFromAdmin(${a.id})">Edit</button><button class="btn-danger btn-sm" onclick="deletePubAdmin(${a.id})">Remove</button></div></div></div>`).join("");
+  }catch{document.getElementById("pub-loading").textContent="Failed to load.";}
+}
+
+function switchTab(tab){
+  activeTab=tab;
+  ["drafts","published","settings"].forEach(t=>{
+    document.getElementById("tab-"+t).classList.toggle("active",t===tab);
+    document.getElementById("admin-"+t+"-panel").style.display=t===tab?"block":"none";
+  });
   loadAdminData();
 }
 
-function newDraft() {
-  editorMode = "new-draft";
-  editorId = null;
-  document.getElementById("editor-title").textContent = "New draft";
-  document.getElementById("ed-title").value = "";
-  document.getElementById("ed-category").value = "General";
-  document.getElementById("ed-summary").value = "";
-  document.getElementById("ed-content").value = "";
-  document.getElementById("save-btn").textContent = "Save draft";
-  document.getElementById("ai-box").style.display = "none";
+function newDraft(){
+  editorMode="new-draft";editorId=null;
+  document.getElementById("editor-title").textContent="New draft";
+  ["ed-title","ed-summary","ed-content"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("ed-category").value="General";
+  document.getElementById("save-btn").textContent="Save draft";
+  document.getElementById("ai-box").style.display="none";
   showView("editor");
 }
 
-function editDraft(id) {
-  const d = allDrafts.find(x => x.id === id);
-  if (!d) return;
-  editorMode = "edit-draft";
-  editorId = id;
-  document.getElementById("editor-title").textContent = "Edit draft";
-  document.getElementById("ed-title").value = d.title;
-  document.getElementById("ed-category").value = d.category;
-  document.getElementById("ed-summary").value = d.summary || "";
-  document.getElementById("ed-content").value = d.content || "";
-  document.getElementById("save-btn").textContent = "Save draft";
-  document.getElementById("ai-box").style.display = "none";
+function editDraft(id){
+  const d=allDrafts.find(x=>x.id===id);if(!d)return;
+  editorMode="edit-draft";editorId=id;
+  document.getElementById("editor-title").textContent="Edit draft";
+  document.getElementById("ed-title").value=d.title;
+  document.getElementById("ed-category").value=d.category;
+  document.getElementById("ed-summary").value=d.summary||"";
+  document.getElementById("ed-content").value=d.content||"";
+  document.getElementById("save-btn").textContent="Save draft";
+  document.getElementById("ai-box").style.display="none";
   showView("editor");
 }
 
-function editPubFromAdmin(id) {
-  const a = allArticles.find(x => x.id === id) || { id };
-  currentArticle = a;
-  editorMode = "edit-published";
-  editorId = id;
-  document.getElementById("editor-title").textContent = "Edit published article";
-  document.getElementById("ed-title").value = a.title || "";
-  document.getElementById("ed-category").value = a.category || "General";
-  document.getElementById("ed-summary").value = a.summary || "";
-  document.getElementById("ed-content").value = a.content || "";
-  document.getElementById("save-btn").textContent = "Save changes";
-  document.getElementById("ai-box").style.display = "none";
+function editPubFromAdmin(id){
+  const a=allArticles.find(x=>x.id===id)||{id};currentArticle=a;
+  editorMode="edit-published";editorId=id;
+  document.getElementById("editor-title").textContent="Edit published article";
+  document.getElementById("ed-title").value=a.title||"";
+  document.getElementById("ed-category").value=a.category||"General";
+  document.getElementById("ed-summary").value=a.summary||"";
+  document.getElementById("ed-content").value=a.content||"";
+  document.getElementById("save-btn").textContent="Save changes";
+  document.getElementById("ai-box").style.display="none";
   showView("editor");
 }
 
-function closeEditor() {
-  if (editorMode === "edit-published" && currentArticle) showView("article");
+function closeEditor(){
+  if(editorMode==="edit-published"&&currentArticle)showView("article");
   else showView("admin");
 }
 
-async function saveEntry() {
-  const title = document.getElementById("ed-title").value.trim();
-  if (!title) { alert("Please add a title."); return; }
-  const data = {
-    title,
-    category: document.getElementById("ed-category").value,
-    summary: document.getElementById("ed-summary").value,
-    content: document.getElementById("ed-content").value,
-  };
-  const today = new Date().toISOString().split("T")[0];
-  try {
-    if (editorMode === "new-draft") {
-      await sbFetch("/rest/v1/drafts", { method: "POST", body: JSON.stringify({ ...data, created: today }) });
-      showToast("Draft saved!");
-    } else if (editorMode === "edit-draft") {
-      await sbFetch("/rest/v1/drafts?id=eq."+editorId, { method: "PATCH", body: JSON.stringify(data) });
-      showToast("Draft updated!");
-    } else if (editorMode === "edit-published") {
-      await sbFetch("/rest/v1/articles?id=eq."+editorId, { method: "PATCH", body: JSON.stringify({ ...data, updated: today }) });
-      showToast("Article updated!");
-      await loadArticles();
-      currentArticle = allArticles.find(a => a.id === editorId);
-    }
+async function saveEntry(){
+  const title=document.getElementById("ed-title").value.trim();
+  if(!title){alert("Please add a title.");return;}
+  const data={title,category:document.getElementById("ed-category").value,summary:document.getElementById("ed-summary").value,content:document.getElementById("ed-content").value};
+  const today=new Date().toISOString().split("T")[0];
+  try{
+    if(editorMode==="new-draft"){await sbFetch("/rest/v1/drafts",{method:"POST",body:JSON.stringify({...data,created:today})});showToast("Draft saved!");}
+    else if(editorMode==="edit-draft"){await sbFetch("/rest/v1/drafts?id=eq."+editorId,{method:"PATCH",body:JSON.stringify(data)});showToast("Draft updated!");}
+    else if(editorMode==="edit-published"){await sbFetch("/rest/v1/articles?id=eq."+editorId,{method:"PATCH",body:JSON.stringify({...data,updated:today})});showToast("Article updated!");await loadArticles();currentArticle=allArticles.find(a=>a.id===editorId);}
     closeEditor();
-    if (editorMode !== "edit-published") await loadDrafts();
-  } catch(e) { alert("Error saving: " + e.message); }
+    if(editorMode!=="edit-published")await loadDrafts();
+  }catch(e){alert("Error: "+e.message);}
 }
 
-async function publishDraft(id) {
-  const d = allDrafts.find(x => x.id === id);
-  if (!d) return;
-  const today = new Date().toISOString().split("T")[0];
-  try {
-    await sbFetch("/rest/v1/articles", { method: "POST", body: JSON.stringify({ title: d.title, category: d.category, summary: d.summary, content: d.content, published: true, created: today }) });
-    await sbFetch("/rest/v1/drafts?id=eq."+id, { method: "DELETE" });
-    showToast("Published!");
-    await loadArticles();
-    await loadDrafts();
-  } catch(e) { alert("Error: " + e.message); }
+async function publishDraft(id){
+  const d=allDrafts.find(x=>x.id===id);if(!d)return;
+  const today=new Date().toISOString().split("T")[0];
+  try{
+    await sbFetch("/rest/v1/articles",{method:"POST",body:JSON.stringify({title:d.title,category:d.category,summary:d.summary,content:d.content,published:true,created:today})});
+    await sbFetch("/rest/v1/drafts?id=eq."+id,{method:"DELETE"});
+    showToast("Published!");await loadArticles();await loadDrafts();
+  }catch(e){alert("Error: "+e.message);}
 }
 
-async function deleteDraft(id) {
-  if (!confirm("Delete this draft?")) return;
-  await sbFetch("/rest/v1/drafts?id=eq."+id, { method: "DELETE" });
-  showToast("Draft deleted.");
-  await loadDrafts();
+async function deleteDraft(id){
+  if(!confirm("Delete this draft?"))return;
+  await sbFetch("/rest/v1/drafts?id=eq."+id,{method:"DELETE"});
+  showToast("Draft deleted.");await loadDrafts();
 }
 
-async function deletePubAdmin(id) {
-  if (!confirm("Remove this article?")) return;
-  await sbFetch("/rest/v1/articles?id=eq."+id, { method: "DELETE" });
-  showToast("Article removed.");
-  await loadArticles();
-  await loadPubAdmin();
+async function deletePubAdmin(id){
+  if(!confirm("Remove this article?"))return;
+  await sbFetch("/rest/v1/articles?id=eq."+id,{method:"DELETE"});
+  showToast("Removed.");await loadArticles();await loadPubAdmin();
 }
 
-async function polishWithAI() {
-  const content = document.getElementById("ed-content").value.trim();
-  const title = document.getElementById("ed-title").value.trim();
-  if (!content) { alert("Please write some content first."); return; }
-  const btn = document.getElementById("ai-btn");
-  btn.textContent = "Polishing…";
-  btn.disabled = true;
-  document.getElementById("ai-box").style.display = "none";
-  try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 1000,
-        messages: [{ role: "user", content: `You are an assistant helping an optometrist write clear, professional eye health education content for a public webpage called EyePedia. Polish the following draft to be concise, accurate, and easy for a general audience to understand. Keep the language professional but approachable. Return only the polished content, no preamble.\n\nTitle: ${title}\n\nDraft:\n${content}` }]
-      })
-    });
-    const data = await res.json();
-    aiSuggestion = data.content?.map(c => c.text||"").join("") || "";
-    document.getElementById("ai-content").textContent = aiSuggestion;
-    document.getElementById("ai-box").style.display = "block";
-  } catch { alert("AI polish unavailable. Check your connection."); }
-  btn.textContent = "✦ Polish with AI";
-  btn.disabled = false;
+async function polishWithAI(){
+  const content=document.getElementById("ed-content").value.trim();
+  const title=document.getElementById("ed-title").value.trim();
+  if(!content){alert("Please write some content first.");return;}
+  const btn=document.getElementById("ai-btn");btn.textContent="Polishing…";btn.disabled=true;
+  document.getElementById("ai-box").style.display="none";
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,messages:[{role:"user",content:`You are an assistant helping an optometrist write clear, professional eye health education content for a public webpage called EyePedia. Polish the following draft to be concise, accurate, and easy for a general audience to understand. Keep the language professional but approachable. Return only the polished content, no preamble.\n\nTitle: ${title}\n\nDraft:\n${content}`}]})});
+    const data=await res.json();
+    aiSuggestion=data.content?.map(c=>c.text||"").join("")||"";
+    document.getElementById("ai-content").textContent=aiSuggestion;
+    document.getElementById("ai-box").style.display="block";
+  }catch{alert("AI unavailable. Check connection.");}
+  btn.textContent="✦ Polish with AI";btn.disabled=false;
 }
 
-function useAISuggestion() {
-  document.getElementById("ed-content").value = aiSuggestion;
-  document.getElementById("ai-box").style.display = "none";
-  aiSuggestion = "";
-}
+function useAISuggestion(){document.getElementById("ed-content").value=aiSuggestion;document.getElementById("ai-box").style.display="none";aiSuggestion="";}
 
-function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2500);
-}
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500);}
 
-loadArticles();
+const s=loadSettings();applySettings(s);loadArticles();
 </script>
 </body>
 </html>

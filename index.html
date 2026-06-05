@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EyePedia — Eye Health Education</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:#fafaf8;color:#1a1a1a;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  button{cursor:pointer;font-family:inherit}
+  input,textarea,select{font-family:inherit}
+
+  /* NAV */
+  nav{background:#fff;border-bottom:0.5px solid #ddd;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
+  .logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .logo-text{font-size:22px;font-weight:700;color:#0F6E56;letter-spacing:-0.5px}
+  .logo-sub{font-size:11px;color:#888;margin-top:-2px}
+  .nav-links{display:flex;gap:8px;align-items:center}
+  .nav-btn{background:transparent;color:#555;border:none;border-radius:8px;padding:6px 14px;font-size:14px}
+  .nav-btn.active{background:#E1F5EE;color:#085041;font-weight:500}
+  .nav-btn:hover{background:#f0f0ec}
+  .btn-ghost{background:#fff;color:#555;border:0.5px solid #ccc;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500}
+  .btn-ghost:hover{background:#f5f5f2}
+  .btn-primary{background:#1D9E75;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500}
+  .btn-primary:hover{background:#0F6E56}
+  .btn-danger{background:#e24b4a;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500}
+  .btn-sm{padding:4px 12px;font-size:12px}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#E1F5EE 0%,#fff 60%);padding:3rem 2rem 2.5rem;border-bottom:0.5px solid #e8e8e5}
+  .hero-inner{max-width:760px;margin:0 auto}
+  .hero h1{font-size:32px;font-weight:700;color:#0F6E56;margin-bottom:8px}
+  .hero p{font-size:16px;color:#555;margin-bottom:1.5rem;line-height:1.6}
+  .tag{display:inline-block;background:#E1F5EE;color:#085041;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:500;border:0.5px solid #1D9E75}
+
+  /* MAIN */
+  .main{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+  .search-row{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .search-input{flex:1;min-width:200px;padding:8px 14px;border-radius:8px;border:0.5px solid #ccc;font-size:14px;background:#fff;outline:none}
+  .search-input:focus{border-color:#1D9E75}
+  .cat-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .cat-btn{background:#fff;color:#555;border:0.5px solid #ccc;border-radius:20px;padding:5px 14px;font-size:13px}
+  .cat-btn.active{background:#1D9E75;color:#fff;border-color:#1D9E75}
+  .cat-btn:hover{border-color:#1D9E75}
+
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{background:#fff;border:0.5px solid #e0e0db;border-radius:12px;padding:1.2rem;cursor:pointer;transition:border-color 0.15s}
+  .card:hover{border-color:#1D9E75}
+  .card-cat{font-size:11px;color:#085041;background:#E1F5EE;border-radius:20px;padding:2px 10px;display:inline-block;margin-bottom:8px;font-weight:500}
+  .card h3{font-size:16px;font-weight:600;margin-bottom:6px;color:#1a1a1a}
+  .card p{font-size:13px;color:#666;line-height:1.55}
+  .card-date{font-size:11px;color:#aaa;margin-top:10px}
+
+  /* ARTICLE */
+  .article-view{max-width:720px;margin:0 auto;padding:2rem 1.5rem}
+  .back-btn{background:none;border:none;color:#0F6E56;font-size:14px;margin-bottom:20px;display:flex;align-items:center;gap:6px;padding:0}
+  .back-btn:hover{color:#085041}
+  .article-title{font-size:26px;font-weight:700;margin:8px 0 8px}
+  .article-meta{font-size:13px;color:#aaa;margin-bottom:1.5rem}
+  .article-content{font-size:15px;line-height:1.8;color:#333;white-space:pre-wrap}
+  .admin-bar{margin-top:24px;padding:14px;background:#fff8f0;border-radius:10px;border:0.5px solid #f5c4b3;display:flex;align-items:center;gap:12px}
+
+  /* LOGIN */
+  .login-box{max-width:360px;margin:4rem auto;background:#fff;border:0.5px solid #e0e0db;border-radius:16px;padding:2rem}
+  .login-box h2{font-size:18px;font-weight:600;margin-bottom:6px}
+  .login-box p{font-size:13px;color:#888;margin-bottom:1.5rem}
+  .error-msg{font-size:12px;color:#e24b4a;margin-top:4px}
+
+  /* ADMIN */
+  .admin-wrap{max-width:900px;margin:0 auto;padding:1.5rem}
+  .tab-row{display:flex;gap:8px;margin-bottom:20px;border-bottom:0.5px solid #e0e0db;padding-bottom:0}
+  .tab-btn{background:none;border:none;border-bottom:2px solid transparent;color:#888;font-size:14px;padding:8px 4px 12px;margin-bottom:-1px}
+  .tab-btn.active{border-bottom-color:#1D9E75;color:#085041;font-weight:600}
+  .draft-card{background:#fff;border:0.5px solid #e0e0db;border-radius:12px;padding:1rem 1.2rem;margin-bottom:12px}
+  .draft-card-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .draft-actions{display:flex;gap:8px;flex-shrink:0}
+
+  /* FORM */
+  .form-row{margin-bottom:14px}
+  label{font-size:13px;color:#555;display:block;margin-bottom:4px;font-weight:500}
+  .form-input{width:100%;padding:8px 14px;border-radius:8px;border:0.5px solid #ccc;font-size:14px;background:#fff;outline:none}
+  .form-input:focus{border-color:#1D9E75}
+  textarea.form-input{resize:vertical;min-height:140px;line-height:1.6}
+  select.form-input{appearance:auto}
+  .form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+
+  /* AI BOX */
+  .ai-box{background:#E1F5EE;border:0.5px solid #1D9E75;border-radius:10px;padding:1rem;margin-top:12px}
+  .ai-box-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .ai-label{font-size:12px;font-weight:600;color:#085041}
+  .ai-content{font-size:13px;line-height:1.7;color:#333;white-space:pre-wrap}
+
+  /* ABOUT */
+  .about-wrap{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem}
+  .about-wrap h1{font-size:26px;font-weight:700;color:#0F6E56;margin-bottom:1rem}
+  .about-wrap p{font-size:15px;line-height:1.8;color:#444;margin-bottom:1.2rem}
+  .malay-quote{margin-top:2rem;padding:1.2rem;background:#E1F5EE;border-radius:12px;border:0.5px solid #1D9E75;font-size:14px;color:#085041;font-style:italic}
+
+  /* FOOTER */
+  footer{text-align:center;padding:2rem;color:#aaa;font-size:12px;border-top:0.5px solid #e8e8e5;margin-top:4px}
+
+  /* EMPTY */
+  .empty-state{text-align:center;padding:3rem 1rem;color:#999}
+
+  /* LOADING */
+  .loading{text-align:center;padding:3rem;color:#888;font-size:14px}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:24px;right:24px;background:#1D9E75;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:500;z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="showView('home')">
+    <span style="font-size:24px">👁</span>
+    <div>
+      <div class="logo-text">EyePedia</div>
+      <div class="logo-sub">Eye Health Education</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" id="nav-articles" onclick="showView('home')">Articles</button>
+    <button class="nav-btn" id="nav-about" onclick="showView('about')">About</button>
+    <button class="btn-ghost" id="nav-admin-btn" onclick="showView('login')" style="font-size:13px">Admin</button>
+  </div>
+</nav>
+
+<div id="view-home">
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Know your eyes.</h1>
+      <p>Clear, reliable information on eye health — written by an optometrist, for everyone.</p>
+      <span class="tag" id="article-count">Loading...</span>
+    </div>
+  </div>
+  <div class="main">
+    <div class="search-row">
+      <input class="search-input" placeholder="Search articles..." id="search-input" oninput="filterArticles()" />
+    </div>
+    <div class="cat-filters" id="cat-filters"></div>
+    <div id="articles-loading" class="loading">Loading articles...</div>
+    <div class="grid" id="articles-grid" style="display:none"></div>
+    <div id="articles-empty" class="empty-state" style="display:none"><p>No articles found.</p></div>
+  </div>
+</div>
+
+<div id="view-article" style="display:none">
+  <div class="article-view">
+    <button class="back-btn" onclick="showView('home')">← Back to articles</button>
+    <span class="tag" id="art-cat"></span>
+    <h1 class="article-title" id="art-title"></h1>
+    <p class="article-meta" id="art-meta"></p>
+    <div class="article-content" id="art-content"></div>
+    <div class="admin-bar" id="art-admin-bar" style="display:none">
+      <span style="font-size:12px;color:#993c1d;font-weight:500">Admin</span>
+      <button class="btn-ghost btn-sm" onclick="editPublished()">Edit</button>
+      <button class="btn-danger btn-sm" onclick="deleteCurrentArticle()">Remove article</button>
+    </div>
+  </div>
+</div>
+
+<div id="view-about" style="display:none">
+  <div class="about-wrap">
+    <h1>About EyePedia</h1>
+    <p>EyePedia is a personal knowledge resource dedicated to eye health education. Built by a practising optometrist, this platform aims to make reliable, accurate, and easy-to-understand information about vision and eye care accessible to everyone.</p>
+    <p>The content here is drawn from years of clinical practice and academic study, including material from a published reference on basic optical principles.</p>
+    <p>All articles are written and reviewed by the author. This site is not a substitute for professional eye care — please consult a qualified optometrist or ophthalmologist for personal advice.</p>
+    <div class="malay-quote">"Ilmu yang dikongsi adalah ilmu yang berkembang."</div>
+  </div>
+</div>
+
+<div id="view-login" style="display:none">
+  <div class="login-box">
+    <h2>Admin Access</h2>
+    <p>Enter your password to manage EyePedia.</p>
+    <div class="form-row">
+      <label>Password</label>
+      <input type="password" class="form-input" id="pw-input" onkeydown="if(event.key==='Enter')doLogin()" />
+      <div class="error-msg" id="pw-error" style="display:none">Incorrect password.</div>
+    </div>
+    <button class="btn-primary" style="width:100%;padding:10px" onclick="doLogin()">Sign in</button>
+  </div>
+</div>
+
+<div id="view-admin" style="display:none">
+  <div class="admin-wrap">
+    <div class="tab-row">
+      <button class="tab-btn active" id="tab-drafts" onclick="switchTab('drafts')">Drafts</button>
+      <button class="tab-btn" id="tab-published" onclick="switchTab('published')">Published</button>
+    </div>
+    <div id="admin-drafts-panel">
+      <button class="btn-primary" style="margin-bottom:16px" onclick="newDraft()">+ New draft</button>
+      <div id="drafts-loading" class="loading">Loading drafts...</div>
+      <div id="drafts-list"></div>
+    </div>
+    <div id="admin-published-panel" style="display:none">
+      <div id="pub-loading" class="loading">Loading articles...</div>
+      <div id="pub-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="view-editor" style="display:none">
+  <div style="max-width:720px;margin:0 auto;padding:1.5rem">
+    <button class="back-btn" onclick="closeEditor()">← Back</button>
+    <h2 id="editor-title" style="font-size:18px;font-weight:600;margin-bottom:1.2rem"></h2>
+    <div class="form-row">
+      <label>Title</label>
+      <input class="form-input" id="ed-title" placeholder="Article title..." />
+    </div>
+    <div class="form-row">
+      <label>Category</label>
+      <select class="form-input" id="ed-category">
+        <option>General</option>
+        <option>Basic Optics</option>
+        <option>Eye Conditions</option>
+        <option>Eye Care Tips</option>
+        <option>Contact Lenses</option>
+        <option>Surgical Options</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Summary (shown on card)</label>
+      <textarea class="form-input" id="ed-summary" style="min-height:70px" placeholder="One or two sentences..."></textarea>
+    </div>
+    <div class="form-row">
+      <label>Content</label>
+      <textarea class="form-input" id="ed-content" placeholder="Write your content here..."></textarea>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" id="save-btn" onclick="saveEntry()">Save</button>
+      <button class="btn-ghost" id="ai-btn" onclick="polishWithAI()">✦ Polish with AI</button>
+      <button class="btn-ghost" onclick="closeEditor()">Cancel</button>
+    </div>
+    <div id="ai-box" class="ai-box" style="display:none">
+      <div class="ai-box-header">
+        <span class="ai-label">✦ AI suggestion</span>
+        <button class="btn-primary btn-sm" onclick="useAISuggestion()">Use this</button>
+      </div>
+      <div class="ai-content" id="ai-content"></div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 EyePedia · Eye Health Education · All information is for educational purposes only.</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SUPABASE_URL = "https://gmnhijsfjhbuhlqpqeub.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdtbmhpanNmamhidWhscXBxZXViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2MzYzNzUsImV4cCI6MjA5NjIxMjM3NX0.GiP1ZkAo3xxcpDVoS30VV10-zOQ1rr7mbMgVi9iUxUo";
+const ADMIN_PASSWORD = "danishadif@95";
+const HEADERS = { "Content-Type": "application/json", "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY };
+
+let isAdmin = false;
+let allArticles = [];
+let allDrafts = [];
+let currentArticle = null;
+let editorMode = null;
+let editorId = null;
+let aiSuggestion = "";
+let activeTab = "drafts";
+let activeFilter = "All";
+
+async function sbFetch(path, opts={}) {
+  const res = await fetch(SUPABASE_URL + path, { headers: HEADERS, ...opts });
+  if (!res.ok) throw new Error(await res.text());
+  const txt = await res.text();
+  return txt ? JSON.parse(txt) : null;
+}
+
+async function loadArticles() {
+  try {
+    allArticles = await sbFetch("/rest/v1/articles?published=eq.true&order=created.desc");
+    renderArticles();
+  } catch(e) { document.getElementById("articles-loading").textContent = "Failed to load articles."; }
+}
+
+function renderArticles() {
+  const q = document.getElementById("search-input").value.toLowerCase();
+  const filtered = allArticles.filter(a =>
+    (activeFilter === "All" || a.category === activeFilter) &&
+    (!q || a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q))
+  );
+  const cats = ["All", ...new Set(allArticles.map(a => a.category))];
+  const cf = document.getElementById("cat-filters");
+  cf.innerHTML = cats.map(c => `<button class="cat-btn${c===activeFilter?' active':''}" onclick="setFilter('${c}')">${c}</button>`).join("");
+  document.getElementById("article-count").textContent = allArticles.length + " articles published";
+  document.getElementById("articles-loading").style.display = "none";
+  const grid = document.getElementById("articles-grid");
+  const empty = document.getElementById("articles-empty");
+  if (!filtered.length) { grid.style.display = "none"; empty.style.display = "block"; return; }
+  empty.style.display = "none";
+  grid.style.display = "grid";
+  grid.innerHTML = filtered.map(a => `
+    <div class="card" onclick="openArticle(${a.id})">
+      <span class="card-cat">${a.category}</span>
+      <h3>${a.title}</h3>
+      <p>${a.summary}</p>
+      <p class="card-date">${a.updated ? "Updated "+a.updated : a.created}</p>
+    </div>`).join("");
+}
+
+function setFilter(cat) { activeFilter = cat; renderArticles(); }
+function filterArticles() { renderArticles(); }
+
+function openArticle(id) {
+  currentArticle = allArticles.find(a => a.id === id);
+  if (!currentArticle) return;
+  document.getElementById("art-cat").textContent = currentArticle.category;
+  document.getElementById("art-title").textContent = currentArticle.title;
+  document.getElementById("art-meta").textContent = currentArticle.updated ? "Updated " + currentArticle.updated : "Published " + currentArticle.created;
+  document.getElementById("art-content").textContent = currentArticle.content;
+  document.getElementById("art-admin-bar").style.display = isAdmin ? "flex" : "none";
+  showView("article");
+}
+
+function editPublished() {
+  editorMode = "edit-published";
+  editorId = currentArticle.id;
+  document.getElementById("editor-title").textContent = "Edit published article";
+  document.getElementById("ed-title").value = currentArticle.title;
+  document.getElementById("ed-category").value = currentArticle.category;
+  document.getElementById("ed-summary").value = currentArticle.summary;
+  document.getElementById("ed-content").value = currentArticle.content;
+  document.getElementById("save-btn").textContent = "Save changes";
+  document.getElementById("ai-box").style.display = "none";
+  showView("editor");
+}
+
+async function deleteCurrentArticle() {
+  if (!confirm("Remove this article from public view?")) return;
+  await sbFetch("/rest/v1/articles?id=eq." + currentArticle.id, { method: "DELETE" });
+  showToast("Article removed.");
+  await loadArticles();
+  showView("home");
+}
+
+function showView(v) {
+  ["home","article","about","login","admin","editor"].forEach(x => {
+    document.getElementById("view-"+x).style.display = "none";
+  });
+  document.getElementById("view-"+v).style.display = "block";
+  document.getElementById("nav-articles").classList.toggle("active", v==="home");
+  document.getElementById("nav-about").classList.toggle("active", v==="about");
+  if (v === "home") renderArticles();
+  if (v === "admin") { loadAdminData(); updateAdminBtn(); }
+  window.scrollTo(0,0);
+}
+
+function updateAdminBtn() {
+  const btn = document.getElementById("nav-admin-btn");
+  if (isAdmin) { btn.textContent = "Sign out"; btn.onclick = logout; }
+  else { btn.textContent = "Admin"; btn.onclick = () => showView("login"); }
+}
+
+function doLogin() {
+  const pw = document.getElementById("pw-input").value;
+  if (pw === ADMIN_PASSWORD) {
+    isAdmin = true;
+    document.getElementById("pw-input").value = "";
+    document.getElementById("pw-error").style.display = "none";
+    showView("admin");
+    updateAdminBtn();
+  } else {
+    document.getElementById("pw-error").style.display = "block";
+  }
+}
+
+function logout() { isAdmin = false; updateAdminBtn(); showView("home"); }
+
+async function loadAdminData() {
+  if (activeTab === "drafts") await loadDrafts();
+  else await loadPubAdmin();
+}
+
+async function loadDrafts() {
+  document.getElementById("drafts-loading").style.display = "block";
+  document.getElementById("drafts-list").innerHTML = "";
+  try {
+    allDrafts = await sbFetch("/rest/v1/drafts?order=created.desc");
+    document.getElementById("drafts-loading").style.display = "none";
+    const el = document.getElementById("drafts-list");
+    if (!allDrafts.length) { el.innerHTML = '<div class="empty-state"><p style="font-size:28px">📝</p><p>No drafts yet. Click "New draft" to start.</p></div>'; return; }
+    el.innerHTML = allDrafts.map(d => `
+      <div class="draft-card">
+        <div class="draft-card-row">
+          <div>
+            <span class="card-cat">${d.category}</span>
+            <h3 style="font-size:15px;font-weight:600;margin:4px 0">${d.title||"Untitled"}</h3>
+            <p style="font-size:12px;color:#aaa">Saved ${d.created}</p>
+          </div>
+          <div class="draft-actions">
+            <button class="btn-ghost btn-sm" onclick="editDraft(${d.id})">Edit</button>
+            <button class="btn-primary btn-sm" onclick="publishDraft(${d.id})">Publish →</button>
+            <button class="btn-danger btn-sm" onclick="deleteDraft(${d.id})">Delete</button>
+          </div>
+        </div>
+      </div>`).join("");
+  } catch { document.getElementById("drafts-loading").textContent = "Failed to load drafts."; }
+}
+
+async function loadPubAdmin() {
+  document.getElementById("pub-loading").style.display = "block";
+  document.getElementById("pub-list").innerHTML = "";
+  try {
+    const arts = await sbFetch("/rest/v1/articles?published=eq.true&order=created.desc");
+    document.getElementById("pub-loading").style.display = "none";
+    const el = document.getElementById("pub-list");
+    if (!arts.length) { el.innerHTML = '<div class="empty-state"><p>No published articles yet.</p></div>'; return; }
+    el.innerHTML = arts.map(a => `
+      <div class="draft-card">
+        <div class="draft-card-row">
+          <div>
+            <span class="card-cat">${a.category}</span>
+            <h3 style="font-size:15px;font-weight:600;margin:4px 0">${a.title}</h3>
+            <p style="font-size:12px;color:#aaa">Published ${a.created}</p>
+          </div>
+          <div class="draft-actions">
+            <button class="btn-ghost btn-sm" onclick="editPubFromAdmin(${a.id})">Edit</button>
+            <button class="btn-danger btn-sm" onclick="deletePubAdmin(${a.id})">Remove</button>
+          </div>
+        </div>
+      </div>`).join("");
+  } catch { document.getElementById("pub-loading").textContent = "Failed to load."; }
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.getElementById("tab-drafts").classList.toggle("active", tab==="drafts");
+  document.getElementById("tab-published").classList.toggle("active", tab==="published");
+  document.getElementById("admin-drafts-panel").style.display = tab==="drafts" ? "block" : "none";
+  document.getElementById("admin-published-panel").style.display = tab==="published" ? "block" : "none";
+  loadAdminData();
+}
+
+function newDraft() {
+  editorMode = "new-draft";
+  editorId = null;
+  document.getElementById("editor-title").textContent = "New draft";
+  document.getElementById("ed-title").value = "";
+  document.getElementById("ed-category").value = "General";
+  document.getElementById("ed-summary").value = "";
+  document.getElementById("ed-content").value = "";
+  document.getElementById("save-btn").textContent = "Save draft";
+  document.getElementById("ai-box").style.display = "none";
+  showView("editor");
+}
+
+function editDraft(id) {
+  const d = allDrafts.find(x => x.id === id);
+  if (!d) return;
+  editorMode = "edit-draft";
+  editorId = id;
+  document.getElementById("editor-title").textContent = "Edit draft";
+  document.getElementById("ed-title").value = d.title;
+  document.getElementById("ed-category").value = d.category;
+  document.getElementById("ed-summary").value = d.summary || "";
+  document.getElementById("ed-content").value = d.content || "";
+  document.getElementById("save-btn").textContent = "Save draft";
+  document.getElementById("ai-box").style.display = "none";
+  showView("editor");
+}
+
+function editPubFromAdmin(id) {
+  const a = allArticles.find(x => x.id === id) || { id };
+  currentArticle = a;
+  editorMode = "edit-published";
+  editorId = id;
+  document.getElementById("editor-title").textContent = "Edit published article";
+  document.getElementById("ed-title").value = a.title || "";
+  document.getElementById("ed-category").value = a.category || "General";
+  document.getElementById("ed-summary").value = a.summary || "";
+  document.getElementById("ed-content").value = a.content || "";
+  document.getElementById("save-btn").textContent = "Save changes";
+  document.getElementById("ai-box").style.display = "none";
+  showView("editor");
+}
+
+function closeEditor() {
+  if (editorMode === "edit-published" && currentArticle) showView("article");
+  else showView("admin");
+}
+
+async function saveEntry() {
+  const title = document.getElementById("ed-title").value.trim();
+  if (!title) { alert("Please add a title."); return; }
+  const data = {
+    title,
+    category: document.getElementById("ed-category").value,
+    summary: document.getElementById("ed-summary").value,
+    content: document.getElementById("ed-content").value,
+  };
+  const today = new Date().toISOString().split("T")[0];
+  try {
+    if (editorMode === "new-draft") {
+      await sbFetch("/rest/v1/drafts", { method: "POST", body: JSON.stringify({ ...data, created: today }) });
+      showToast("Draft saved!");
+    } else if (editorMode === "edit-draft") {
+      await sbFetch("/rest/v1/drafts?id=eq."+editorId, { method: "PATCH", body: JSON.stringify(data) });
+      showToast("Draft updated!");
+    } else if (editorMode === "edit-published") {
+      await sbFetch("/rest/v1/articles?id=eq."+editorId, { method: "PATCH", body: JSON.stringify({ ...data, updated: today }) });
+      showToast("Article updated!");
+      await loadArticles();
+      currentArticle = allArticles.find(a => a.id === editorId);
+    }
+    closeEditor();
+    if (editorMode !== "edit-published") await loadDrafts();
+  } catch(e) { alert("Error saving: " + e.message); }
+}
+
+async function publishDraft(id) {
+  const d = allDrafts.find(x => x.id === id);
+  if (!d) return;
+  const today = new Date().toISOString().split("T")[0];
+  try {
+    await sbFetch("/rest/v1/articles", { method: "POST", body: JSON.stringify({ title: d.title, category: d.category, summary: d.summary, content: d.content, published: true, created: today }) });
+    await sbFetch("/rest/v1/drafts?id=eq."+id, { method: "DELETE" });
+    showToast("Published!");
+    await loadArticles();
+    await loadDrafts();
+  } catch(e) { alert("Error: " + e.message); }
+}
+
+async function deleteDraft(id) {
+  if (!confirm("Delete this draft?")) return;
+  await sbFetch("/rest/v1/drafts?id=eq."+id, { method: "DELETE" });
+  showToast("Draft deleted.");
+  await loadDrafts();
+}
+
+async function deletePubAdmin(id) {
+  if (!confirm("Remove this article?")) return;
+  await sbFetch("/rest/v1/articles?id=eq."+id, { method: "DELETE" });
+  showToast("Article removed.");
+  await loadArticles();
+  await loadPubAdmin();
+}
+
+async function polishWithAI() {
+  const content = document.getElementById("ed-content").value.trim();
+  const title = document.getElementById("ed-title").value.trim();
+  if (!content) { alert("Please write some content first."); return; }
+  const btn = document.getElementById("ai-btn");
+  btn.textContent = "Polishing…";
+  btn.disabled = true;
+  document.getElementById("ai-box").style.display = "none";
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: `You are an assistant helping an optometrist write clear, professional eye health education content for a public webpage called EyePedia. Polish the following draft to be concise, accurate, and easy for a general audience to understand. Keep the language professional but approachable. Return only the polished content, no preamble.\n\nTitle: ${title}\n\nDraft:\n${content}` }]
+      })
+    });
+    const data = await res.json();
+    aiSuggestion = data.content?.map(c => c.text||"").join("") || "";
+    document.getElementById("ai-content").textContent = aiSuggestion;
+    document.getElementById("ai-box").style.display = "block";
+  } catch { alert("AI polish unavailable. Check your connection."); }
+  btn.textContent = "✦ Polish with AI";
+  btn.disabled = false;
+}
+
+function useAISuggestion() {
+  document.getElementById("ed-content").value = aiSuggestion;
+  document.getElementById("ai-box").style.display = "none";
+  aiSuggestion = "";
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2500);
+}
+
+loadArticles();
+</script>
+</body>
+</html>
